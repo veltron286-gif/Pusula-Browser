@@ -1,0 +1,41 @@
+{
+  "name": "pusula-tarayici",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "exe": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "author": "Pusula",
+  "description": "Pusula web tarayıcısı",
+  "build": {
+    "appId": "com.pusula.tarayici",
+    "productName": "Pusula",
+    "files": [
+      "*.js",
+      "*.html",
+      "*.css",
+      "package.json",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Pusula-Kurulum.exe"
+    },
+    "portable": {
+      "artifactName": "Pusula-Tasinabilir.exe"
+    }
+  }
+}

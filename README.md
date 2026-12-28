@@ -1,78 +1,36 @@
-# 🧭 Pusula Tarayıcı
+# Pusula Tarayıcı
 
-**Pusula**, Electron ile geliştirilmiş modern, hafif ve kullanıcı dostu bir masaüstü web tarayıcısıdır. Şık arayüzü, çoklu profil desteği ve kullanışlı özellikleriyle internet deneyiminizi kolaylaştırmayı hedefler.
+## Çalıştırma
+1. Node.js'in güncel LTS sürümünü kurun (nodejs.org).
+2. Zip'i bir klasöre çıkarın.
+3. Windows: `baslat.bat` dosyasına çift tıklayın.
+   macOS / Linux: klasörde `npm install` ve ardından `npm start` çalıştırın.
 
-## ✨ Özellikler
+İlk kurulumda internet gerekir (Electron indirilir).
 
-- 🌐 Hızlı web gezintisi
-- 📑 Sekme yönetimi
-- 👤 Çoklu profil desteği
-- 🕵️ Gizli gezinme modu
-- 🛡️ Reklam engelleme
-- ⭐ Yer imleri sistemi
-- 📚 Gezinme geçmişi
-- 🔍 Hızlı arama ve adres çubuğu
-- 🎨 Açık ve koyu tema
-- 📸 Ekran görüntüsü alma
-- 📥 İndirme yöneticisi
-- 🔎 Okuma modu
-- 🪟 Bölünmüş ekran desteği
-- ⌨️ Klavye kısayolları
+## Kısayollar
+Ctrl+T yeni sekme, Ctrl+W kapat, Ctrl+Shift+T geri aç, Ctrl+L / Ctrl+K adres ve arama,
+Ctrl+D yer imi, Ctrl+F sayfada bul, Ctrl+B kenar çubuğu, Ctrl+Tab sekmeler arası,
+Alt+Sol / Alt+Sağ geri-ileri, Ctrl+= / Ctrl+- / Ctrl+0 yakınlaştırma.
+(macOS'ta Ctrl yerine çoğunlukla Cmd.)
 
-## 🖥️ Kurulum
+## Sınırlar
+Reklam engelleyici küçük bir alan adı listesi kullanır, her reklamı engellemez.
+Gizli sekme geçmişi ve oturumu kaydetmez; indirilen dosyalar diskte kalır, IP adresinizi gizlemez.
+Yeni: Ctrl+Shift+N gizli sekme, Ctrl+\ bölünmüş ekran, Ctrl+Shift+R okuma modu,
+Ctrl+Shift+S ekran görüntüsü. Adres paletinde > yazınca tüm komutlar listelenir.
+Uzantı desteği ve şifre yöneticisi yoktur.
+Açılır pencereler yeni sekme olarak açılır; bu yüzden bazı "Google ile giriş" akışları çalışmayabilir.
+Kamera, mikrofon ve konum izinleri güvenlik için kapalıdır.
 
-### Windows
+## EXE yapma (Windows)
+`exe-yap.bat` dosyasına çift tıklayın. `dist` klasöründe `Pusula-Kurulum.exe` (kurulumlu) ve
+`Pusula-Tasinabilir.exe` (kurulumsuz) oluşur. İnternet gerekir.
+"symbolic link" hatası alırsanız Windows Geliştirici Modu'nu açın ya da dosyayı yönetici olarak çalıştırın.
+EXE imzasız olduğu için Windows SmartScreen uyarı gösterebilir.
+Electron sürümünü ara ara güncelleyin; tarayıcının güvenlik yamaları oradan gelir.
 
-1. Projeyi bilgisayarınıza indirin.
-2. ZIP dosyasını klasöre çıkarın.
-3. [Node.js](https://nodejs.org/) LTS sürümünü yükleyin.
-4. `baslat.bat` dosyasını çalıştırın.
-
-İlk çalıştırmada gerekli Electron paketleri indirilir. İnternet bağlantısı gereklidir.
-
-## 📦 EXE Oluşturma
-
-Windows için kurulumlu veya taşınabilir EXE oluşturmak için:
-
-1. `exe-yap.bat` dosyasını çalıştırın.
-2. İşlemin tamamlanmasını bekleyin.
-3. Oluşturulan dosyaları `dist` klasöründe bulun.
-
-## ⌨️ Klavye Kısayolları
-
-| Kısayol | İşlev |
-|---|---|
-| Ctrl + T | Yeni sekme |
-| Ctrl + W | Sekmeyi kapat |
-| Ctrl + Shift + T | Kapatılan sekmeyi aç |
-| Ctrl + L | Adres çubuğu |
-| Ctrl + D | Yer imi |
-| Ctrl + F | Sayfada bul |
-| Ctrl + B | Kenar çubuğu |
-| Ctrl + Tab | Sonraki sekme |
-| Ctrl + Shift + N | Gizli gezinme |
-| Ctrl + Shift + M | Profiller |
-| Ctrl + Shift + S | Ekran görüntüsü |
-
-## ⚠️ Bilgilendirme
-
-- Reklam engelleyici tüm reklamları engellemeyi garanti etmez.
-- Gizli gezinme IP adresinizi gizlemez.
-- Tarayıcıda henüz uzantı desteği ve şifre yöneticisi bulunmamaktadır.
-- Profillerin oturumları ve gezinme verileri birbirinden ayrıdır.
-
-## 🛠️ Kullanılan Teknolojiler
-
-- HTML5
-- CSS3
-- JavaScript
-- Electron
-- Node.js
-
-## 📄 Lisans
-
-Bu projenin lisans koşulları henüz belirlenmemiştir.
-
----
-
-**🧭 Pusula – İnternette kendi yolunu bul.**
+## Profiller ve kısayollar
+Sol üstteki profil düğmesi (Ctrl+Shift+M): her profil ayrı pencerede açılır; çerezleri, oturumları,
+geçmişi ve kısayolları ayrıdır. Profiller arasında şifre koruması yoktur.
+Yeni sekme ekranında "Kısayol ekle" ile site ekleyin, sağ tıkla silin.

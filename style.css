@@ -1,0 +1,73 @@
+:root{--chrome:#dbe5e7;--surface:#f7fafa;--ink:#132a33;--soft:#5b737c;--line:#c3d2d6;--accent:#0b7f86;--needle:#e8912d;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--chrome:#0f2029;--surface:#182e39;--ink:#e4eff1;--soft:#8ba5ae;--line:#294552;--accent:#4cc4c4;--needle:#ffb454}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;background:var(--chrome);color:var(--ink);font:13px "Segoe UI Variable",system-ui,sans-serif;overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;transition:background .15s,transform .1s}
+button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+button:active{transform:scale(.94)}
+button:disabled{opacity:.3;pointer-events:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
+aside{width:230px;flex:none;display:flex;flex-direction:column;gap:4px;padding:10px;overflow:hidden;white-space:nowrap;transition:width .35s cubic-bezier(.2,.9,.2,1)}
+.mini aside{width:56px}.mini aside span,.mini .tab b,.mini .tab button{display:none}
+.wide{text-align:left}
+#tabs{flex:1;overflow:hidden auto;position:relative;padding-top:6px}
+#marker{position:absolute;left:0;right:0;top:0;height:36px;border-radius:10px;background:var(--surface);box-shadow:inset 3px 0 var(--needle);transition:transform .3s cubic-bezier(.3,1.3,.4,1)}
+.tab{position:relative;display:flex;align-items:center;gap:8px;height:36px;margin-bottom:4px;padding:0 4px 0 10px;border-radius:10px;cursor:pointer;overflow:hidden}
+.tab img,.dot{width:16px;height:16px;flex:none}
+.dot{border:2px solid var(--line);border-radius:50%}
+.loading .dot{border-top-color:var(--accent);animation:spin .7s linear infinite}
+.tab b{flex:1;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.tab button{padding:2px 7px;opacity:0}.tab:hover button{opacity:1}
+main{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 8px 8px 0}
+header{display:flex;gap:4px;align-items:center;padding:8px 0;position:relative}
+#address{flex:1;text-align:left;background:var(--surface);padding:8px 14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#star.on{color:var(--needle)}
+#progress{position:absolute;bottom:2px;left:0;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);opacity:0}
+#progress.go{opacity:1;transform:scaleX(.85);transition:transform 6s cubic-bezier(.1,.8,.2,1)}
+#progress.done{transform:scaleX(1);opacity:0;transition:transform .2s,opacity .4s .2s}
+#stage{flex:1;position:relative;background:var(--surface);border-radius:14px;overflow:hidden}
+webview,#home,#error{position:absolute;inset:0}
+webview{display:flex;background:#fff;visibility:hidden}
+webview.show{visibility:visible;animation:fade .25s}
+#home,#error{display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:auto;padding:24px}
+#home.show,#error.show{display:flex;animation:fade .35s}
+#compass{width:96px;fill:var(--accent)}
+#compass circle{fill:none;stroke:var(--line);stroke-width:3}
+#compass path:first-of-type{fill:var(--needle)}
+#compass path{transform-origin:50px 50px;animation:needle 1.8s cubic-bezier(.3,1.4,.5,1) both}
+h1{font-size:64px;font-weight:200;font-variant-numeric:tabular-nums}
+#search{width:min(520px,100%);text-align:left;padding:14px 20px;border:1px solid var(--line);border-radius:30px;color:var(--soft)}
+#marks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px}
+#marks button{border:1px solid var(--line);max-width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#find{position:absolute;right:12px;top:12px;display:none;align-items:center;gap:8px;padding:6px;background:var(--chrome);border-radius:12px;box-shadow:0 8px 30px #0004}
+#find.show{display:flex;animation:drop .2s}
+input{font:inherit;color:inherit;background:var(--surface);border:0;border-radius:8px;padding:8px 10px}
+#omni{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:12vh;background:#06141a66;backdrop-filter:blur(6px);visibility:hidden;opacity:0;transition:.2s;z-index:9}
+#omni>div{width:min(640px,92vw);background:var(--chrome);border-radius:18px;padding:10px;box-shadow:0 30px 80px #0007;transform:translateY(-16px) scale(.97);transition:.3s cubic-bezier(.3,1.3,.4,1)}
+#omni.show{visibility:visible;opacity:1}#omni.show>div{transform:none}
+#omni input{width:100%;font-size:17px;padding:13px}
+ul{list-style:none;padding:0}
+li{display:flex;gap:12px;padding:9px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;overflow:hidden}
+li.sel{background:var(--surface)}li small{color:var(--soft);margin-left:auto;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+#toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:8px;z-index:8}
+.toast{width:280px;padding:12px;background:var(--chrome);border-radius:12px;box-shadow:0 10px 30px #0005;animation:drop .3s;overflow:hidden;overflow-wrap:anywhere}
+progress{width:100%;accent-color:var(--accent)}
+.full aside,.full header{display:none}.full main{padding:0}.full #stage{border-radius:0}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes fade{from{opacity:0;transform:scale(.99)}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+@keyframes needle{from{transform:rotate(-220deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#home>:not(#sky){position:relative}
+#colors{display:flex;gap:10px}#colors button{width:18px;height:18px;padding:0;border-radius:50%}
+.tab.priv{border:1px dashed var(--soft);font-style:italic}
+#shield.off{opacity:.4}
+webview.show.left{right:calc(50% + 3px)}webview.show.right{left:calc(50% + 3px);animation:slide .35s}
+#reader{position:absolute;inset:0;display:none;overflow:auto;padding:32px max(24px,calc(50% - 340px));background:var(--surface);font:19px/1.7 Georgia,serif;user-select:text;z-index:2}
+#reader.show{display:block;animation:drop .3s}
+#reader h1,#reader h2,#reader h3,#reader p,#reader pre{margin:0 0 .8em;font-size:revert;font-weight:revert;white-space:pre-wrap}
+@keyframes slide{from{opacity:0;transform:translateX(40px)}}
+select{font:inherit;color:inherit;background:var(--chrome);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.tab .sound{opacity:1}

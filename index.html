@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data:; style-src 'self' 'unsafe-inline'">
+<title>Pusula</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<div id="aurora"><i></i><i></i><i></i></div>
+<aside>
+  <button class="wide" data-cmd="profiles" id="who"><i></i> <span></span></button>
+  <button class="wide" data-cmd="new">＋ <span>Yeni sekme</span></button>
+  <div id="tabs"><i id="marker"></i></div>
+  <button class="wide" data-cmd="private">◑ <span>Gizli sekme</span></button>
+  <button class="wide" data-cmd="downloads">⤓ <span>İndirilenler</span></button>
+  <button class="wide" data-cmd="theme">◐ <span>Tema değiştir</span></button>
+</aside>
+<main>
+  <header>
+    <button data-cmd="side" title="Kenar çubuğu (Ctrl+B)">☰</button>
+    <button data-cmd="back" id="back" title="Geri">←</button>
+    <button data-cmd="forward" id="fwd" title="İleri">→</button>
+    <button data-cmd="reload" id="reload" title="Yenile">↻</button>
+    <button data-cmd="omni" id="address"></button>
+    <button data-cmd="star" id="star" title="Yer imi (Ctrl+D)">☆</button>
+    <button data-cmd="split" title="Bölünmüş ekran (Ctrl+\)">◫</button>
+    <button data-cmd="reader" title="Okuma modu">¶</button>
+    <button data-cmd="pip" title="Videoyu küçük pencereye al">⧉</button>
+    <button data-cmd="shot" title="Ekran görüntüsü">⎙</button>
+    <button data-cmd="shield" id="shield" title="Reklam engelleyici">🛡 <span>0</span></button>
+    <div id="progress"></div>
+  </header>
+  <section id="stage">
+    <div id="home">
+      <canvas id="sky"></canvas>
+      <svg id="compass" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M50 12 60 50H40Z"/><path d="M50 88 40 50H60Z"/></svg>
+      <h1 id="clock"></h1>
+      <button id="search" data-cmd="omni">Ara ya da adres yaz</button>
+      <div id="marks"></div>
+      <div id="colors"></div>
+    </div>
+    <article id="reader"><button data-cmd="reader">✕ Kapat</button><div></div></article>
+    <div id="error"><h2>Sayfa açılamadı</h2><p></p><button data-cmd="reload">Yeniden dene</button></div>
+    <div id="find"><input placeholder="Sayfada bul"><span></span><button>✕</button></div>
+  </section>
+</main>
+<div id="omni"><div><input spellcheck="false" placeholder="Ara, adres yaz ya da sekme bul"><ul></ul></div></div>
+<dialog id="dlg"></dialog>
+<div id="toasts"></div>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+<script src="profiles.js"></script>
+</body>
+</html>
